@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Caesar Cipher</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 520px; margin: 40px auto; }
+        label { display: block; margin-top: 10px; }
+        input[type=text], input[type=number] { width: 100%; padding: 6px; box-sizing: border-box; }
+        button { margin-top: 12px; padding: 8px 18px; }
+        hr { margin: 30px 0; }
+    </style>
+</head>
+<body>
+    <a href="/">&larr; Trang chủ</a>
+    <h2>Caesar Cipher</h2>
+
+    <h3>Encrypt</h3>
+    <form action="/encrypt" method="POST">
+        <label for="inputPlainText">Plain text:</label>
+        <input type="text" id="inputPlainText" name="inputPlainText" required>
+        <label for="inputKeyPlain">Key:</label>
+        <input type="number" id="inputKeyPlain" name="inputKeyPlain" required>
+        <button type="submit">Encrypt</button>
+    </form>
+
+    <hr>
+
+    <h3>Decrypt</h3>
+    <form action="/decrypt" method="POST">
+        <label for="inputCipherText">Cipher text:</label>
+        <input type="text" id="inputCipherText" name="inputCipherText" required>
+        <label for="inputKeyCipher">Key:</label>
+        <input type="number" id="inputKeyCipher" name="inputKeyCipher" required>
+        <button type="submit">Decrypt</button>
+    </form>
+</body>
+</html>

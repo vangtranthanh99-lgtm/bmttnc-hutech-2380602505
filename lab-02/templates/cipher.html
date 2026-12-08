@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 520px; margin: 40px auto; }
+        label { display: block; margin-top: 10px; }
+        input[type=text] { width: 100%; padding: 6px; box-sizing: border-box; }
+        button { margin-top: 12px; padding: 8px 18px; }
+        .result { margin-top: 20px; padding: 12px; background: #eef5ff; border-radius: 6px; }
+        .error { margin-top: 20px; padding: 12px; background: #ffecec; border-radius: 6px; }
+        pre { margin: 6px 0 0; }
+    </style>
+</head>
+<body>
+    <a href="/">&larr; Trang chủ</a>
+    <h2>{{ title }}</h2>
+
+    <form method="POST">
+        <label><input type="radio" name="mode" value="encrypt"
+            {% if mode != 'decrypt' %}checked{% endif %}> Encrypt</label>
+        <label><input type="radio" name="mode" value="decrypt"
+            {% if mode == 'decrypt' %}checked{% endif %}> Decrypt</label>
+
+        <label for="text">Text:</label>
+        <input type="text" id="text" name="text" value="{{ text or '' }}" required>
+
+        <label for="key">Key ({{ key_hint }}):</label>
+        <input type="text" id="key" name="key" value="{{ key or '' }}" required>
+
+        <button type="submit">Chạy</button>
+    </form>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% elif result is not none %}
+    <div class="result">
+        <b>Kết quả:</b>
+        <pre>{{ result }}</pre>
+    </div>
+    {% endif %}
+</body>
+</html>
